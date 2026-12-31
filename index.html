@@ -121,6 +121,7 @@
     .game-card:hover { transform: translateY(-3px); box-shadow: 0 24px 44px rgba(10,74,140,.22), inset 0 1px 0 #fff; }
   }
   .game-emoji { font-size: 4rem; line-height: 1.1; }
+  .game-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 10px 22px rgba(10,74,140,.18); }
   .game-name {
     font-family: var(--font-display); font-weight: 800;
     font-size: 2rem; line-height: 1.2; margin: .35rem 0 .2rem; color: var(--navy);
@@ -141,12 +142,17 @@
   }
   footer .slogan { font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: .25rem; }
 
-  /* آيباد / شاشات واسعة: بطاقتان جنبًا إلى جنب */
+  /* آيباد: بطاقتان جنبًا إلى جنب والثالثة تحتها */
   @media (min-width: 700px) {
     .wrap { max-width: 980px; padding: 1.6rem 1.5rem 3rem; }
     .games { grid-template-columns: repeat(2, 1fr); gap: 1.3rem; }
     .banner { border-radius: 32px; }
     .game-emoji { font-size: 4.6rem; }
+  }
+  /* شاشات واسعة: ثلاث بطاقات في صف واحد */
+  @media (min-width: 1080px) {
+    .wrap { max-width: 1180px; }
+    .games { grid-template-columns: repeat(3, 1fr); }
   }
 </style>
 </head>
@@ -196,6 +202,14 @@
       desc: "مين الشاطح بينكم؟",
       chip: "كل لاعب بجواله • ٣–١٢ لاعبًا",
       url: "https://abdul-maz.github.io/shateh-game/"
+    },
+    {
+      name: "بينا غريب",
+      emoji: "🕵️",
+      img: "byn-banner.webp",
+      desc: "الكل يعرف الكلمة… إلا واحد!",
+      chip: "كل لاعب بجواله أو جوال واحد • ٤–١٢ لاعبًا",
+      url: "https://abdul-maz.github.io/byn-game/"
     }
     // ← أضف اللعبة الجديدة هنا
   ];
@@ -208,10 +222,19 @@
     card.style.animationDelay = (0.08 * (i + 1)) + "s";
     card.setAttribute("aria-label", "العب " + game.name);
 
-    var emoji = document.createElement("div");
-    emoji.className = "game-emoji float-q";
-    emoji.textContent = game.emoji;
-    emoji.setAttribute("aria-hidden", "true");
+    var emoji;
+    if (game.img) {
+      emoji = document.createElement("img");
+      emoji.className = "game-img";
+      emoji.src = game.img;
+      emoji.alt = "بنر لعبة " + game.name;
+      emoji.loading = "lazy";
+    } else {
+      emoji = document.createElement("div");
+      emoji.className = "game-emoji float-q";
+      emoji.textContent = game.emoji;
+      emoji.setAttribute("aria-hidden", "true");
+    }
 
     var name = document.createElement("div");
     name.className = "game-name";

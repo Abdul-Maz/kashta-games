@@ -107,7 +107,7 @@
   }
   html { scroll-behavior: smooth; }
   html.jump-games { scroll-behavior: auto !important; }
-  .banner { aspect-ratio: 16 / 9; object-fit: cover; }
+  .banner { height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
   .games {
     display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem;
     scroll-margin-top: 4.5rem;
@@ -163,6 +163,7 @@
 @media (max-width:700px){
  *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  .float-q,.twinkle,.box-wiggle,.pulse-dot{animation:none!important}
+ .banner{height:min(52vw,220px);aspect-ratio:auto;object-fit:cover;object-position:50% 55%}
 }
 </style>
 </head>

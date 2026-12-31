@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="description" content="ألعاب الكشتة — اختر لعبتك وابدأ الوناسة">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏕️</text></svg>">
+<title>ألعاب الكشتة 🏕️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* نفس هوية «السؤال الشاطح» الأصلية (theme.css) */
+  :root {
+    color-scheme: light;
+    --surface: #ffffff;
+    --text: #0a2a5e;
+    --dim: #4a6b94;
+    --border: #c9e4f7;
+    --blue: #0057d9;
+    --blue-deep: #0043ad;
+    --navy: #0a2a5e;
+    --sky: #1a9be0;
+    --teal: #00b8a9;
+    --gold: #ffb703;
+    --gold-soft: #fff4d6;
+    --coral: #ff6b6b;
+    --font-sans: "Rubik", system-ui, sans-serif;
+    --font-display: "Baloo Bhaijaan 2", "Rubik", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: var(--font-sans);
+    color: var(--text);
+    min-height: 100dvh;
+    background:
+      radial-gradient(560px 300px at 88% -60px, rgba(255,255,255,.95), transparent 65%),
+      radial-gradient(480px 260px at 4% 6%, rgba(255,255,255,.85), transparent 65%),
+      radial-gradient(700px 420px at 50% 112%, rgba(0,184,169,.16), transparent 65%),
+      linear-gradient(180deg, #eef8ff 0%, #dff2ff 45%, #cdeaff 100%);
+    background-attachment: fixed;
+  }
+  .sky-pattern {
+    background-image:
+      radial-gradient(rgba(0,87,217,.10) 1.6px, transparent 2px),
+      radial-gradient(rgba(255,107,107,.12) 1.6px, transparent 2px),
+      radial-gradient(rgba(255,183,3,.16) 1.6px, transparent 2px);
+    background-size: 150px 150px, 210px 210px, 260px 260px;
+    background-position: 18px 34px, 84px 110px, 150px 60px;
+  }
+  .font-display { font-family: var(--font-display); }
+  .gold-btn {
+    background: linear-gradient(180deg, #1a7bff, var(--blue) 55%, var(--blue-deep));
+    color: #fff;
+    box-shadow: 0 12px 26px rgba(0,87,217,.35), inset 0 2px 0 rgba(255,255,255,.35);
+  }
+  .gold-btn:active { transform: translateY(1px); box-shadow: 0 6px 16px rgba(0,87,217,.3), inset 0 2px 0 rgba(255,255,255,.3); }
+  .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 14px 32px rgba(10,74,140,.12);
+  }
+  .title-sticker {
+    text-shadow:
+      0 3px 0 #fff, 3px 0 0 #fff, -3px 0 0 #fff, 0 -3px 0 #fff,
+      2px 2px 0 #fff, -2px 2px 0 #fff, 2px -2px 0 #fff, -2px -2px 0 #fff,
+      0 10px 22px rgba(10,74,140,.28);
+  }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(14px) scale(.99); } to { opacity: 1; transform: none; } }
+  .pop-in { animation: pop-in .4s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes float-q { 0%,100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-9px) rotate(6deg); } }
+  .float-q { animation: float-q 3s ease-in-out infinite; display: inline-block; }
+  @media (prefers-reduced-motion: reduce) { .pop-in, .float-q { animation: none; } }
+
+  .topbar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; align-items: center; justify-content: center; gap: .5rem;
+    padding: .65rem 1rem calc(.65rem + env(safe-area-inset-top, 0px));
+    padding-top: calc(.65rem + env(safe-area-inset-top, 0px));
+    background: rgba(238,248,255,.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    font-weight: 700; color: var(--navy);
+  }
+  .wrap { max-width: 620px; margin: 0 auto; padding: 1rem 1rem 2.5rem; }
+  .hero { text-align: center; }
+  .badge {
+    display: inline-block; padding: .25rem .9rem; border-radius: 999px;
+    background: var(--gold-soft); border: 1px solid var(--gold);
+    color: #8a5a00; font-weight: 800; font-size: .95rem;
+  }
+  h1 {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: clamp(2.6rem, 11vw, 4.2rem); line-height: 1.15;
+    margin: .5rem 0 0;
+  }
+  h1 .w1 { color: var(--blue); }
+  h1 .w2 { color: var(--teal); }
+  .title-line { width: 150px; height: 7px; border-radius: 999px; background: var(--gold); margin: .45rem auto 0; }
+  .tagline { color: var(--dim); font-size: 1.12rem; font-weight: 600; margin: .8rem 0 1.1rem; }
+  .banner {
+    width: 100%; display: block; border-radius: 28px;
+    border: 4px solid #fff; box-shadow: 0 18px 36px rgba(10,74,140,.20);
+  }
+  .games {
+    display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem;
+  }
+  .game-card {
+    display: block; text-decoration: none; color: inherit;
+    border-radius: 28px; padding: 1.4rem 1.3rem 1.3rem; text-align: center;
+    background: linear-gradient(180deg, #ffffff, #f4faff);
+    border: 1px solid #d8ecfb;
+    box-shadow: 0 18px 36px rgba(10,74,140,.16), inset 0 1px 0 #fff;
+    transition: transform .15s ease, box-shadow .15s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .game-card:active { transform: translateY(2px) scale(.995); }
+  @media (hover: hover) {
+    .game-card:hover { transform: translateY(-3px); box-shadow: 0 24px 44px rgba(10,74,140,.22), inset 0 1px 0 #fff; }
+  }
+  .game-emoji { font-size: 4rem; line-height: 1.1; }
+  .game-name {
+    font-family: var(--font-display); font-weight: 800;
+    font-size: 2rem; line-height: 1.2; margin: .35rem 0 .2rem; color: var(--navy);
+  }
+  .game-desc { color: var(--dim); font-weight: 600; font-size: 1.05rem; margin: 0 0 .8rem; }
+  .chip {
+    display: inline-block; padding: .3rem .95rem; border-radius: 999px;
+    background: #eef8ff; border: 1px solid var(--border);
+    color: var(--dim); font-weight: 700; font-size: .92rem; margin-bottom: 1.05rem;
+  }
+  .play-btn {
+    display: block; width: 100%; padding: .95rem 1rem; border-radius: 999px;
+    font-family: var(--font-display); font-weight: 800; font-size: 1.35rem;
+  }
+  footer {
+    text-align: center; margin-top: 2.2rem; color: var(--dim);
+    font-size: .9rem; font-weight: 600;
+  }
+  footer .slogan { font-family: var(--font-display); font-weight: 700; color: var(--navy); font-size: 1rem; margin-bottom: .25rem; }
+
+  /* آيباد / شاشات واسعة: بطاقتان جنبًا إلى جنب */
+  @media (min-width: 700px) {
+    .wrap { max-width: 980px; padding: 1.6rem 1.5rem 3rem; }
+    .games { grid-template-columns: repeat(2, 1fr); gap: 1.3rem; }
+    .banner { border-radius: 32px; }
+    .game-emoji { font-size: 4.6rem; }
+  }
+</style>
+</head>
+<body class="sky-pattern">
+
+<header class="topbar">
+  <span>موج 🌊</span>
+  <span aria-hidden="true">|</span>
+  <span>ألعاب الكشتة</span>
+</header>
+
+<main class="wrap">
+  <section class="hero pop-in">
+    <span class="badge">✨ جاهزين؟</span>
+    <h1 class="title-sticker"><span class="w1">ألعاب</span> <span class="w2">الكشتة</span></h1>
+    <div class="title-line" aria-hidden="true"></div>
+    <p class="tagline">اختر لعبتك وابدأ الوناسة 🏕️</p>
+    <img class="banner" src="hero-kashta.webp" alt="خيمة كشتة ونار ومارشميلو وعلامات استفهام" loading="eager">
+  </section>
+
+  <!-- بطاقات الألعاب تُبنى من مصفوفة GAMES في السكربت أسفل الصفحة -->
+  <section class="games" id="games" aria-label="قائمة الألعاب"></section>
+
+  <footer>
+    <div class="slogan">اسأل • ارسم • اضحك • اكتشف أصحابك أكثر</div>
+    <div dir="ltr">Developed by Abdullah Almazrooa</div>
+  </footer>
+</main>
+
+<script>
+  // ============================================================
+  //  قائمة الألعاب — لإضافة لعبة جديدة لاحقًا:
+  //  انسخ أي عنصر من المصفوفة أدناه والصقه بعده، ثم غيّر
+  //  الاسم والوصف والرمز والرابط. البطاقة تُبنى تلقائيًا.
+  // ============================================================
+  var GAMES = [
+    {
+      name: "رسمتها؟",
+      emoji: "🎨",
+      desc: "واحد يرسم… والشلة تخمّن!",
+      chip: "جهاز واحد • ٣–١٢ لاعبًا",
+      url: "https://abdul-maz.github.io/rasmtha-game/"
+    },
+    {
+      name: "السؤال الشاطح",
+      emoji: "❓",
+      desc: "مين الشاطح بينكم؟",
+      chip: "كل لاعب بجواله • ٣–١٢ لاعبًا",
+      url: "https://abdul-maz.github.io/shateh-game/"
+    }
+    // ← أضف اللعبة الجديدة هنا
+  ];
+
+  var gamesEl = document.getElementById("games");
+  GAMES.forEach(function (game, i) {
+    var card = document.createElement("a");
+    card.className = "game-card pop-in";
+    card.href = game.url;
+    card.style.animationDelay = (0.08 * (i + 1)) + "s";
+    card.setAttribute("aria-label", "العب " + game.name);
+
+    var emoji = document.createElement("div");
+    emoji.className = "game-emoji float-q";
+    emoji.textContent = game.emoji;
+    emoji.setAttribute("aria-hidden", "true");
+
+    var name = document.createElement("div");
+    name.className = "game-name";
+    name.textContent = game.name;
+
+    var desc = document.createElement("p");
+    desc.className = "game-desc";
+    desc.textContent = game.desc;
+
+    var chip = document.createElement("span");
+    chip.className = "chip";
+    chip.textContent = game.chip;
+
+    var btn = document.createElement("span");
+    btn.className = "play-btn gold-btn";
+    btn.textContent = "العب ▶";
+
+    card.appendChild(emoji);
+    card.appendChild(name);
+    card.appendChild(desc);
+    card.appendChild(chip);
+    card.appendChild(btn);
+    gamesEl.appendChild(card);
+  });
+</script>
+</body>
+</html>

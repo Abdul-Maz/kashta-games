@@ -153,6 +153,12 @@
     .wrap { max-width: 1180px; }
     .games { grid-template-columns: repeat(3, 1fr); }
   }
+
+/* perf: lighter on mobile */
+@media (max-width:700px){
+ *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ .float-q,.twinkle,.box-wiggle,.pulse-dot{animation:none!important}
+}
 </style>
 </head>
 <body class="sky-pattern">
@@ -169,7 +175,7 @@
     <h1 class="title-sticker"><span class="w1">ألعاب</span> <span class="w2">الكشتة</span></h1>
     <div class="title-line" aria-hidden="true"></div>
     <p class="tagline">اختر لعبتك وابدأ الوناسة 🏕️</p>
-    <img class="banner" src="hero-kashta.webp" alt="خيمة كشتة ونار ومارشميلو وعلامات استفهام" loading="eager">
+    <img decoding="async" class="banner" src="hero-kashta.webp" alt="خيمة كشتة ونار ومارشميلو وعلامات استفهام" loading="eager">
   </section>
 
   <!-- بطاقات الألعاب تُبنى من مصفوفة GAMES في السكربت أسفل الصفحة -->

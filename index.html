@@ -108,7 +108,7 @@
     display: grid; grid-template-columns: 1fr; gap: 1rem; margin-top: 1.4rem;
   }
   .game-card {
-    display: block; text-decoration: none; color: inherit;
+    display: flex; flex-direction: column; align-items: center; height: 100%; text-decoration: none; color: inherit;
     border-radius: 28px; padding: 1.4rem 1.3rem 1.3rem; text-align: center;
     background: linear-gradient(180deg, #ffffff, #f4faff);
     border: 1px solid #d8ecfb;
@@ -120,7 +120,6 @@
   @media (hover: hover) {
     .game-card:hover { transform: translateY(-3px); box-shadow: 0 24px 44px rgba(10,74,140,.22), inset 0 1px 0 #fff; }
   }
-  .game-emoji { font-size: 4rem; line-height: 1.1; }
   .game-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; display: block; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 10px 22px rgba(10,74,140,.18); }
   .game-name {
     font-family: var(--font-display); font-weight: 800;
@@ -133,7 +132,7 @@
     color: var(--dim); font-weight: 700; font-size: .92rem; margin-bottom: 1.05rem;
   }
   .play-btn {
-    display: block; width: 100%; padding: .95rem 1rem; border-radius: 999px;
+    display: block; width: 100%; margin-top: auto; padding: .95rem 1rem; border-radius: 999px;
     font-family: var(--font-display); font-weight: 800; font-size: 1.35rem;
   }
   footer {
@@ -147,7 +146,6 @@
     .wrap { max-width: 980px; padding: 1.6rem 1.5rem 3rem; }
     .games { grid-template-columns: repeat(2, 1fr); gap: 1.3rem; }
     .banner { border-radius: 32px; }
-    .game-emoji { font-size: 4.6rem; }
   }
   /* شاشات واسعة: ثلاث بطاقات في صف واحد */
   @media (min-width: 1080px) {
@@ -191,21 +189,20 @@
   var GAMES = [
     {
       name: "رسمتها؟",
-      emoji: "🎨",
+      img: "rasmtha-banner.webp",
       desc: "واحد يرسم… والشلة تخمّن!",
       chip: "جهاز واحد • ٣–١٢ لاعبًا",
       url: "https://abdul-maz.github.io/rasmtha-game/"
     },
     {
       name: "السؤال الشاطح",
-      emoji: "❓",
+      img: "shateh-banner.webp",
       desc: "مين الشاطح بينكم؟",
       chip: "كل لاعب بجواله • ٣–١٢ لاعبًا",
       url: "https://abdul-maz.github.io/shateh-game/"
     },
     {
       name: "بينا غريب",
-      emoji: "🕵️",
       img: "byn-banner.webp",
       desc: "الكل يعرف الكلمة… إلا واحد!",
       chip: "كل لاعب بجواله أو جوال واحد • ٤–١٢ لاعبًا",
@@ -222,19 +219,11 @@
     card.style.animationDelay = (0.08 * (i + 1)) + "s";
     card.setAttribute("aria-label", "العب " + game.name);
 
-    var emoji;
-    if (game.img) {
-      emoji = document.createElement("img");
-      emoji.className = "game-img";
-      emoji.src = game.img;
-      emoji.alt = "بنر لعبة " + game.name;
-      emoji.loading = "lazy";
-    } else {
-      emoji = document.createElement("div");
-      emoji.className = "game-emoji float-q";
-      emoji.textContent = game.emoji;
-      emoji.setAttribute("aria-hidden", "true");
-    }
+    var emoji = document.createElement("img");
+    emoji.className = "game-img";
+    emoji.src = game.img;
+    emoji.alt = "بنر لعبة " + game.name;
+    emoji.loading = "lazy";
 
     var name = document.createElement("div");
     name.className = "game-name";
